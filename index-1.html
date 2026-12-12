@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Pookie Kookie</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--g:#6b7a3a;--gd:#4f5c27;--gl:#e9efd6;--bg:#fbfcf6;--card:#fff;--tx:#2f3519;--ln:#cfd8b0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c2012;--card:#262c18;--tx:#eef2dc;--gl:#333b1f;--ln:#4a5430;--g:#9bb056;--gd:#b9cf78}}
+:root[data-theme="dark"]{--bg:#1c2012;--card:#262c18;--tx:#eef2dc;--gl:#333b1f;--ln:#4a5430;--g:#9bb056;--gd:#b9cf78}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--tx);font-family:"Nunito","Trebuchet MS",system-ui,sans-serif;line-height:1.45;background-image:radial-gradient(var(--ln) 1.2px,transparent 1.2px);background-size:22px 22px}
+header{background:var(--g);color:#fff;padding:14px 16px;text-align:center;border-bottom:4px dashed #fff8}
+header h1{margin:0;font-size:28px;letter-spacing:1px}header p{margin:2px 0 0;font-size:13px;opacity:.9}
+main{max-width:760px;margin:0 auto;padding:16px}
+.card{background:var(--card);border:2px solid var(--g);border-radius:20px;padding:14px;margin:0 0 14px;box-shadow:4px 4px 0 var(--ln)}
+h2{color:var(--gd);margin:0 0 8px;font-size:20px}
+input,textarea,select{width:100%;padding:10px 12px;border:2px solid var(--ln);border-radius:12px;font:inherit;background:var(--bg);color:var(--tx);margin:4px 0 8px}
+button{background:var(--g);color:#fff;border:0;border-radius:14px;padding:10px 16px;font:inherit;font-weight:700;cursor:pointer}
+button.o{background:transparent;color:var(--gd);border:2px solid var(--g)}button.r{background:#b3523f}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.item{background:var(--card);border:2px solid var(--g);border-radius:18px;padding:10px;text-align:center;box-shadow:3px 3px 0 var(--ln);position:relative}
+.item img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;background:var(--gl)}
+.ph{width:100%;aspect-ratio:1;border-radius:12px;background:var(--gl);display:grid;place-items:center}
+.price{color:var(--gd);font-weight:800}.tag{font-size:12px;background:var(--gl);border-radius:20px;padding:2px 8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}.tabs button{white-space:nowrap}
+.tabs button:not(.on){background:var(--gl);color:var(--gd)}
+.news{border-left:5px solid var(--g);padding:4px 10px;margin:8px 0;background:var(--gl);border-radius:0 12px 12px 0}
+.sticker{position:fixed;opacity:.92;pointer-events:none;z-index:0;filter:drop-shadow(2px 2px 0 #fff)}
+.tl{left:6px;top:70px}.tr{right:6px;top:70px}.bl{left:6px;bottom:10px}.br{right:6px;bottom:10px}
+.floaties{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0}.floaties span{position:absolute;bottom:-40px;font-size:26px;opacity:0;animation:rise 9s linear infinite}
+@keyframes rise{10%{opacity:.9}90%{opacity:.9}to{transform:translateY(-110vh) rotate(25deg);opacity:0}}
+.login .card{position:relative;z-index:1;animation:pin .7s both}@keyframes pin{from{opacity:0;transform:translateY(24px) scale(.95)}}
+.trio{display:flex;justify-content:center;gap:6px;margin-bottom:6px}.trio svg{animation:bob 1.6s ease-in-out infinite}.trio svg:nth-child(2){animation-delay:.3s}.trio svg:nth-child(3){animation-delay:.6s}
+@keyframes bob{50%{transform:translateY(-12px) rotate(4deg)}}
+.pop{display:inline-block;animation:wig 2.4s ease-in-out infinite}@keyframes wig{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.pulse{animation:pul 1.8s ease-in-out infinite}@keyframes pul{50%{transform:scale(1.06)}}
+.zoo{font-size:30px;margin:12px 0 4px;letter-spacing:6px}.zoo span{display:inline-block;animation:bob 1.4s ease-in-out infinite}.zoo span:nth-child(2){animation-delay:.2s}.zoo span:nth-child(3){animation-delay:.4s}.zoo span:nth-child(4){animation-delay:.6s}.zoo span:nth-child(5){animation-delay:.8s}
+@media(prefers-reduced-motion:reduce){.floaties span,.trio svg,.pop,.pulse,.zoo span,.login .card{animation:none}}
+small{opacity:.75}.center{text-align:center}.bar{position:sticky;top:0;z-index:5}
+.sw{display:inline-block;padding:6px 14px;border-radius:20px;font-weight:800;color:#fff}
+</style></head><body>
+<svg width="0" height="0" style="position:absolute"><defs>
+<symbol id="cat" viewBox="0 0 80 80"><path d="M14 36 12 10 32 22Q40 20 48 22L68 10 66 36Q72 46 64 58 52 72 40 72 28 72 16 58 8 46 14 36Z" fill="#fff" stroke="#6b7a3a" stroke-width="3" stroke-linejoin="round"/><ellipse cx="29" cy="44" rx="6" ry="8" fill="#3b4220"/><ellipse cx="51" cy="44" rx="6" ry="8" fill="#3b4220"/><circle cx="31" cy="41" r="2.5" fill="#fff"/><circle cx="53" cy="41" r="2.5" fill="#fff"/><circle cx="22" cy="54" r="4" fill="#cfe0a0"/><circle cx="58" cy="54" r="4" fill="#cfe0a0"/><path d="M36 54q4 4 8 0" fill="none" stroke="#3b4220" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="bun" viewBox="0 0 80 80"><path d="M26 34C16 14 20 2 28 4 36 6 36 22 36 32M54 34C64 14 60 2 52 4 44 6 44 22 44 32" fill="#fff" stroke="#6b7a3a" stroke-width="3"/><ellipse cx="40" cy="52" rx="26" ry="22" fill="#fff" stroke="#6b7a3a" stroke-width="3"/><ellipse cx="30" cy="50" rx="5" ry="7" fill="#3b4220"/><ellipse cx="50" cy="50" rx="5" ry="7" fill="#3b4220"/><circle cx="32" cy="47" r="2.3" fill="#fff"/><circle cx="52" cy="47" r="2.3" fill="#fff"/><circle cx="22" cy="58" r="4" fill="#cfe0a0"/><circle cx="58" cy="58" r="4" fill="#cfe0a0"/><path d="M37 59q3 3 6 0" fill="none" stroke="#3b4220" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="bear" viewBox="0 0 80 80"><circle cx="16" cy="20" r="11" fill="#fff" stroke="#6b7a3a" stroke-width="3"/><circle cx="64" cy="20" r="11" fill="#fff" stroke="#6b7a3a" stroke-width="3"/><circle cx="40" cy="44" r="29" fill="#fff" stroke="#6b7a3a" stroke-width="3"/><ellipse cx="29" cy="40" rx="5" ry="7" fill="#3b4220"/><ellipse cx="51" cy="40" rx="5" ry="7" fill="#3b4220"/><circle cx="31" cy="37" r="2.3" fill="#fff"/><circle cx="53" cy="37" r="2.3" fill="#fff"/><ellipse cx="40" cy="52" rx="8" ry="6" fill="#e9efd6" stroke="#6b7a3a" stroke-width="2"/><circle cx="40" cy="50" r="2.5" fill="#3b4220"/><circle cx="20" cy="50" r="4" fill="#cfe0a0"/><circle cx="60" cy="50" r="4" fill="#cfe0a0"/></symbol>
+</defs></svg>
+<div id="st"></div>
+<header><h1 onclick="if(++tp>=5){tp=0;location.hash='#admin'}">🐾 Pookie Kookie 🐾</h1><p id="tag"></p></header>
+<main id="app"></main>
+<script id="data" type="application/json">{"open":true,"tagline":"handmade keychains made with love ♡","about":"Every keychain is crafted by hand, one tiny cutie at a time.","contact":"Message us to order!","news":[{"d":"Welcome","t":"Pookie Kookie is open! New kawaii animal keychains coming soon ✿"}],"items":[],"stickers":[{"k":"bun","p":"br","s":64},{"k":"cat","p":"bl","s":54}]}</script>
+<script>
+let D=JSON.parse(document.getElementById('data').textContent),dirty=false,user=null,admin=false,tab='k',logs=[];
+try{user=sessionStorage.getItem('pkU')}catch(e){}
+const $=s=>document.querySelector(s),app=$('#app');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const face=i=>`<svg viewBox="0 0 80 80" width="70%"><use href="#${['cat','bun','bear'][i%3]}"/></svg>`;
+const ADMIN='kookiepookie284@gmail.com';
+let db=null,auth=null,saved={},saveMsg='',mt=null,dbMsg='';
+const FBU='https://www.gstatic.com/firebasejs/10.12.2/firebase-';
+function loadJS(u){return new Promise(r=>{const e=document.createElement('script');e.src=u;e.onload=()=>r(true);e.onerror=()=>r(false);document.head.appendChild(e);setTimeout(()=>r(false),10000)})}
+async function setupFB(){try{if(!await loadJS(FBU+'app-compat.js'))return;
+ const ok=await Promise.all([loadJS(FBU+'auth-compat.js'),loadJS(FBU+'firestore-compat.js')]);if(!ok[0]||!ok[1])return;
+ firebase.initializeApp({apiKey:"AIzaSyAZzMkgBpTqCAnil6hao2nzO7qDXbpA1WA",authDomain:"pookie-kookie.firebaseapp.com",projectId:"pookie-kookie",storageBucket:"pookie-kookie.firebasestorage.app",messagingSenderId:"892671655887",appId:"1:892671655887:web:6996d06533b8906a94dcba"});db=firebase.firestore();auth=firebase.auth()}catch(e){}}
+const mainDoc=()=>({open:D.open!==false,tagline:D.tagline||'',about:D.about||'',contact:D.contact||'',news:D.news||[]});
+const itemDoc=(k,i)=>({name:k.name||'',price:k.price||'',desc:k.desc||'',img:k.img||'',sold:!!k.sold,o:i});
+async function loadAll(){if(!db)return;
+ try{const [m,st,it]=await Promise.all([db.doc('site/main').get(),db.doc('site/stickers').get(),db.collection('items').orderBy('o').get()]);
+  saved={};
+  if(m.exists){const v=m.data();D.open=v.open!==false;D.tagline=v.tagline||'';D.about=v.about||'';D.contact=v.contact||'';D.news=v.news||[];saved['site/main']=JSON.stringify(mainDoc())}
+  if(st.exists){D.stickers=st.data().list||[];saved['site/stickers']=JSON.stringify({list:D.stickers})}
+  if(m.exists||it.size){D.items=it.docs.map(d=>Object.assign({id:d.id},d.data()));D.items.forEach((k,i)=>{saved['items/'+k.id]=JSON.stringify(itemDoc(k,i))})}
+ }catch(e){console.log('load failed',e)}}
+async function persist(){if(!admin||!db)return;setPS('Saving…');
+ try{const b=db.batch(),ns=Object.assign({},saved);let n=0;
+  const put=(ref,key,data)=>{const j=JSON.stringify(data);if(ns[key]!==j){b.set(ref,data);ns[key]=j;n++}};
+  put(db.doc('site/main'),'site/main',mainDoc());
+  const sd={list:D.stickers||[]};if(JSON.stringify(sd).length>900000)throw new Error('Stickers are too big. Remove some or use smaller ones.');
+  put(db.doc('site/stickers'),'site/stickers',sd);
+  const ids=new Set();
+  D.items.forEach((k,i)=>{k.id=k.id||'k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);ids.add(k.id);put(db.collection('items').doc(k.id),'items/'+k.id,itemDoc(k,i))});
+  Object.keys(ns).forEach(key=>{if(key.startsWith('items/')&&!ids.has(key.slice(6))){b.delete(db.collection('items').doc(key.slice(6)));delete ns[key];n++}});
+  if(n)await b.commit();
+  saved=ns;dirty=false;setPS('Saved ✓ Everyone can see it now')
+ }catch(e){setPS('Could not save: '+((e&&e.message)||'unknown error'))}}
+function setPS(m){saveMsg=m;const p=$('#pub');if(p){p.style.display='block';const x=$('#ps');if(x)x.textContent=m}}
+async function logIn(name,role){if(!db)return;try{await db.collection('logins').add({name:String(name).slice(0,40),role,at:new Date().toISOString()})}catch(e){}}
+async function adminLogout(){admin=false;try{await auth.signOut()}catch(e){}location.hash='';show()}
+async function init(){app.innerHTML='<div class="card center"><h2>Loading… 🐾</h2></div>';
+ await setupFB();
+ try{await new Promise(r=>{let f=true;const t=setTimeout(r,4000);auth.onAuthStateChanged(u=>{admin=!!u&&u.email===ADMIN;if(f){f=false;clearTimeout(t);r()}})})}catch(e){admin=false}
+ await Promise.race([loadAll(),new Promise(r=>setTimeout(r,8000))]);renderSt();show()}
+function show(){$('#tag').textContent=D.tagline||'';
+ if(admin&&location.hash==='#admin')return adminView();
+ if(location.hash==='#admin')return adminLogin();
+ if(!D.open)return app.innerHTML=`<div class="card center"><h2>Pookie Kookie is napping 💤</h2><div class="ph" style="margin:10px auto;max-width:200px">${face(0)}</div><p>The shop is closed for now. Please come back soon!</p></div>`;
+ if(!user)return app.innerHTML=`<div class="login"><div class="floaties">${['🌸','✨','🐥','🦊','🐼','💚','🍡','🐾'].map((e,i)=>`<span style="left:${5+i*12}%;animation-delay:${i*1.1}s">${e}</span>`).join('')}</div><div class="card center"><div class="trio"><svg viewBox="0 0 80 80" width="76" height="76"><use href="#bear"/></svg><svg viewBox="0 0 80 80" width="76" height="76"><use href="#cat"/></svg><svg viewBox="0 0 80 80" width="76" height="76"><use href="#bun"/></svg></div><h2 class="pop">Welcome, cutie!</h2><p>${esc(D.about)}</p><input id="nm" placeholder="Type your name" maxlength="30"><button class="pulse" onclick="go()">Enter shop ✿</button><div class="zoo"><span>🦊</span><span>🐼</span><span>🐥</span><span>🐰</span><span>🐱</span></div></div></div>`;
+ shop()}
+function go(){const n=$('#nm').value.trim();if(!n)return;user=n;try{sessionStorage.setItem('pkU',n)}catch(e){}logIn(n,'customer');show()}
+function shop(){app.innerHTML=`<div class="card"><h2>Hi ${esc(user)}! ♡</h2><small>${esc(D.about)}</small></div>
+<div class="card"><h2>📣 News</h2>${D.news.map(n=>`<div class="news"><b>${esc(n.d)}</b><br>${esc(n.t)}</div>`).join('')||'<small>No news yet</small>'}</div>
+<h2>🔑 Keychains</h2><div class="grid">${D.items.map((k,i)=>`<div class="item">${k.img?`<img src="${k.img}" alt="${esc(k.name)}">`:`<div class="ph">${face(i)}</div>`}<h3 style="margin:6px 0 0">${esc(k.name)}</h3><div class="price">${esc(k.price)}</div><small>${esc(k.desc)}</small><br>${k.sold?'<span class="tag">sold out</span>':`<button onclick="buy(${i})" style="margin-top:6px">Buy 💚</button>`}</div>`).join('')||'<div class="card">New keychains arriving soon ✿</div>'}</div>
+<div class="card"><h2>💌 Contact us</h2><input id="cn" placeholder="Your name" maxlength="40"><input id="cc" placeholder="Your Gmail or phone number" maxlength="60"><textarea id="ct" rows="3" placeholder="What do you need?" maxlength="600"></textarea><button onclick="sendMail()">Send message ✉️</button><p id="cm"><small></small></p></div>
+<p id="msg" class="card center" hidden></p><p class="center"><button class="o" onclick="user=null;try{sessionStorage.removeItem('pkU')}catch(e){}show()">Log out</button></p>`}
+async function sendMail(){const n=$('#cn').value.trim(),c=$('#cc').value.trim(),t=$('#ct').value.trim(),m=$('#cm');
+ if(!n||!c||!t){m.innerHTML='<small style="color:#b3523f">Please fill in all 3 boxes.</small>';return}
+ const body='Name: '+n+'\nGmail or number: '+c+'\nWhat I need: '+t;
+ m.innerHTML='<small>Sending...</small>';
+ try{const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(Object.assign({access_key:'518aff35-6ac1-4a6f-9140-9bfdcb3a8456',subject:'Pookie Kookie enquiry from '+n,name:n,message:body},c.includes('@')?{email:c}:{}))});const j=await r.json();
+  if(j.success){m.innerHTML='<small>Sent! 💚 We will contact you soon.</small>';$('#cn').value=$('#cc').value=$('#ct').value='';return}}catch(e){}
+ const url='mailto:kookiepookie284@gmail.com?subject='+encodeURIComponent('Pookie Kookie order/enquiry from '+n)+'&body='+encodeURIComponent(body);
+ m.innerHTML='<small>Tap <a href="'+esc(url)+'" target="_blank" rel="noopener"><b>Open email app</b></a>. If nothing opens, copy this message and send it to <b>kookiepookie284@gmail.com</b>:</small><textarea id="cb" readonly rows="4">'+esc(body)+'</textarea><button class="o" onclick="cp(this)">Copy message</button>'}
+function cp(b){const t=$('#cb');t.select();try{navigator.clipboard.writeText(t.value)}catch(e){}try{document.execCommand('copy')}catch(e){}b.textContent='Copied ✓'}
+function buy(i){const m=$('#msg');m.hidden=false;m.innerHTML=`<b>${esc(D.items[i].name)}</b> (${esc(D.items[i].price)})<br>${esc(D.contact)}`;m.scrollIntoView({behavior:'smooth'})}
+function adminLogin(){app.innerHTML=`<div class="card"><h2>Admin login 🔒</h2><input id="u" type="email" placeholder="Admin email" autocomplete="email" autocapitalize="none" autocorrect="off" spellcheck="false"><input id="p" type="password" placeholder="Password" autocomplete="current-password"><p id="er" style="color:#b3523f"></p><button onclick="al()">Login</button> <button class="o" onclick="location.hash='';show()">Back</button></div>`}
+async function al(){const e=$('#u').value.trim(),p=$('#p').value,er=$('#er');er.textContent='';
+ if(!e||!p){er.textContent='Please enter your email and password';return}
+ if(!auth){er.textContent='Could not connect. Check your internet and reload.';return}
+ try{const c=await auth.signInWithEmailAndPassword(e,p);
+  if(c.user.email!==ADMIN){await auth.signOut();er.textContent='This account is not the shop admin';return}
+  admin=true;logIn('Admin','admin');await loadAll();persist();show()
+ }catch(x){er.textContent=(x&&x.code==='auth/too-many-requests')?'Too many tries. Wait a few minutes and try again.':'Wrong email or password'}}
+function mark(){dirty=true;setPS('Saving…');clearTimeout(mt);mt=setTimeout(persist,600)}
+async function loadLogs(){logs=[];dbMsg='Loading…';
+ try{const q=await db.collection('logins').orderBy('at','desc').limit(200).get();logs=q.docs.map(d=>d.data());dbMsg='Latest 200 logins from everyone who entered the shop.'}catch(e){dbMsg='Could not read history: '+((e&&e.message)||'no permission')}
+ if(tab==='h')adminView()}
+function adminView(){const T=[['k','Keychains'],['n','News'],['t','Stickers'],['s','Site'],['h','History']];
+ let b='';
+ if(tab==='k')b=`<div class="card"><h2>Add keychain</h2><input id="kn" placeholder="Name"><input id="kp" placeholder="Price e.g. $5"><textarea id="kd" placeholder="Details" rows="2"></textarea><input id="kf" type="file" accept="image/*"><button onclick="addK()">Add keychain</button></div>`+D.items.map((k,i)=>`<div class="card"><div class="row"><div style="max-width:90px">${k.img?`<img src="${k.img}" style="width:90px;height:90px;object-fit:cover;border-radius:12px">`:'<div class="ph">'+face(i)+'</div>'}</div><div style="flex:3;min-width:180px"><input value="${esc(k.name)}" onchange="D.items[${i}].name=this.value;mark()"><input value="${esc(k.price)}" onchange="D.items[${i}].price=this.value;mark()"><textarea rows="2" onchange="D.items[${i}].desc=this.value;mark()">${esc(k.desc)}</textarea></div></div><div class="row"><label><input type="checkbox" style="width:auto" ${k.sold?'checked':''} onchange="D.items[${i}].sold=this.checked;mark()"> sold out</label><button class="o" onclick="document.getElementById('f${i}').click()">Change pic</button><input id="f${i}" type="file" accept="image/*" hidden onchange="pic(this,${i})"><button class="o" onclick="D.items[${i}].img='';mark();adminView()">Remove pic</button><button class="r" onclick="D.items.splice(${i},1);mark();adminView()">Delete</button></div></div>`).join('');
+ if(tab==='n')b=`<div class="card"><h2>Post news</h2><input id="nd" placeholder="Title e.g. New drop!"><textarea id="nt" rows="3" placeholder="News about new keychains"></textarea><button onclick="D.news.unshift({d:$('#nd').value,t:$('#nt').value});mark();adminView()">Post</button></div>`+D.news.map((n,i)=>`<div class="card"><b>${esc(n.d)}</b><br>${esc(n.t)}<br><button class="r" onclick="D.news.splice(${i},1);mark();adminView()">Remove</button></div>`).join('');
+ if(tab==='s')b=`<div class="card"><h2>Website switch</h2><p>The shop is <span class="sw" style="background:${D.open?'var(--g)':'#b3523f'}">${D.open?'ON':'OFF'}</span></p><button onclick="D.open=!D.open;mark();adminView()">Turn ${D.open?'OFF':'ON'}</button></div><div class="card"><h2>Edit website</h2>Tagline<input value="${esc(D.tagline)}" onchange="D.tagline=this.value;mark()">About<textarea rows="3" onchange="D.about=this.value;mark()">${esc(D.about)}</textarea>How to order<input value="${esc(D.contact)}" onchange="D.contact=this.value;mark()"></div>`;
+ if(tab==='t')b=`<div class="card"><h2>Add sticker</h2>Pick a sticker<select id="sk">${[['cat','Anime cat'],['bun','Anime bunny'],['bear','Anime bear'],['e:🌸','🌸 Flower'],['e:✨','✨ Sparkle'],['e:🍡','🍡 Dango'],['e:🐾','🐾 Paw'],['e:💚','💚 Heart'],['e:⭐','⭐ Star']].map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select>Position<select id="sp">${POS.map(x=>`<option value="${x[0]}">${x[1]}</option>`).join('')}</select><button onclick="addS($('#sk').value,$('#sp').value)">Add sticker</button><p>Or upload your own sticker (PNG works best)</p><input type="file" accept="image/*" onchange="upS(this)"></div>`+D.stickers.map((s,i)=>`<div class="card row"><div style="max-width:60px">${stk(s,50)}</div><select onchange="D.stickers[${i}].p=this.value;mark();renderSt()">${POS.map(x=>`<option value="${x[0]}" ${s.p===x[0]?'selected':''}>${x[1]}</option>`).join('')}</select><input type="range" min="30" max="120" value="${s.s}" oninput="D.stickers[${i}].s=+this.value;mark();renderSt()"><button class="r" onclick="D.stickers.splice(${i},1);mark();renderSt();adminView()">Remove</button></div>`).join('');
+ if(tab==='h')b=`<div class="card"><h2>Login history</h2><small>${esc(dbMsg)}</small><br>${logs.map(l=>`<div class="news">${l.role==='admin'?'🔒':'🛍️'} <b>${esc(l.name)}</b> (${esc(l.role)})<br><small>${new Date(l.at).toLocaleString()}</small></div>`).join('')||'<p>No logins yet</p>'}<button class="o" onclick="loadLogs()">Refresh</button></div>`;
+ app.innerHTML=`<div class="bar"><div class="card row"><b style="flex:2">Admin 🐾</b><button class="o" onclick="adminLogout()">Logout</button><button class="o" onclick="location.hash='';admin=false;user=user||'Admin';show();admin=true">View shop</button></div></div><div class="tabs">${T.map(t=>`<button class="${tab===t[0]?'on':''}" onclick="tab='${t[0]}';${t[0]==='h'?'loadLogs();':''}adminView()">${t[1]}</button>`).join('')}</div><div id="pub" class="card" style="display:${saveMsg?'block':'none'};background:var(--gl)"><b id="ps">${esc(saveMsg)}</b></div>${b}`}
+function resize(f){return new Promise(r=>{const im=new Image();im.onload=()=>{const s=Math.min(1,450/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);r(c.toDataURL('image/jpeg',.75))};im.src=URL.createObjectURL(f)})}
+async function addK(){const n=$('#kn').value.trim();if(!n)return;const f=$('#kf').files[0];D.items.push({name:n,price:$('#kp').value,desc:$('#kd').value,img:f?await resize(f):''});mark();adminView()}
+async function pic(el,i){if(el.files[0]){D.items[i].img=await resize(el.files[0]);mark();adminView()}}
+let tp=0;const POS=[['tr','Top right'],['tl','Top left'],['br','Bottom right'],['bl','Bottom left']];
+D.stickers=D.stickers||[];
+function stk(s,w){if(s.k==='img')return `<img src="${s.img}" style="width:${w}px" alt="">`;if(s.k.startsWith('e:'))return `<span style="font-size:${Math.round(w*.8)}px;line-height:1">${esc(s.k.slice(2))}</span>`;return `<svg viewBox="0 0 80 80" width="${w}" height="${w}"><use href="#${esc(s.k)}"/></svg>`}
+function renderSt(){$('#st').innerHTML=D.stickers.map(s=>`<div class="sticker ${s.p}">${stk(s,s.s)}</div>`).join('')}
+function addS(k,p){D.stickers.push({k,p,s:60});mark();renderSt();adminView()}
+function upS(el){const f=el.files[0];if(!f)return;const im=new Image();im.onload=()=>{const z=Math.min(1,200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*z;c.height=im.height*z;c.getContext('2d').drawImage(im,0,0,c.width,c.height);D.stickers.push({k:'img',img:c.toDataURL('image/png'),p:'tr',s:70});mark();renderSt();adminView()};im.src=URL.createObjectURL(f)}
+addEventListener('hashchange',show);
+addEventListener('error',e=>{if(app&&/Loading/.test(app.textContent))app.innerHTML='<div class="card center"><h2>Oops 🐾</h2><small>'+esc(e.message)+'</small></div>'});
+init().catch(e=>{try{show()}catch(x){}});
+</script></body></html>
